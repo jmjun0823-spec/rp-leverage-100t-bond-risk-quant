@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rp-leverage-100t-bond-risk-quant"
+version = "1.1.0"
+description = "Quantitative verification of 100T KRW Private Repo Fund Leverage & Bond Market Tail Risk"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
