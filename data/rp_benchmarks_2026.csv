@@ -1,0 +1,15 @@
+metric_id,category,metric_name,value,unit,source_note
+M01,Market_Scale,Domestic_RP_Market_Size,105.0,Trillion_KRW,NBFI RP Leverage > 100T KRW
+M02,Fund_Structure,Repo_Fund_Equity,100.0,100M_KRW,Baseline Simulation Model
+M03,Fund_Structure,Repo_Fund_RP_Borrowing,300.0,100M_KRW,Leverage L=3 (Total 4x)
+M04,Fund_Structure,Repo_Fund_Total_AUM,400.0,100M_KRW,Equity 100 + RP Borrowing 300
+M05,Fund_Structure,Repo_Fund_Mod_Duration,2.5,Years,AA- to A+ Credit Bonds (1-3Y)
+M06,Fund_Structure,Collateral_Maintenance_Ratio,105.0,Percent,Including Haircut
+M07,Stress_50bp,Bond_Valuation_Loss_50bp,-1.25,Percent,400B * 2.5 * 0.50% = 5B KRW
+M08,Stress_50bp,NAV_Hit_50bp,-5.0,Percent,5B Loss / 100B Equity
+M09,Stress_100bp,Bond_Valuation_Loss_100bp,-2.5,Percent,400B * 2.5 * 1.00% = 10B KRW
+M10,Stress_100bp,NAV_Hit_100bp,-10.0,Percent,10B Loss / 100B Equity (Margin Call)
+M11,Supply_Demand,Credit_Maturity_Concentration,1-3,Years,Card/Capital Bond Bulk Underwriting
+M12,Supply_Demand,Credit_Rating_Concentration,AA-_to_A+,Rating,Herding & Reversal Risk
+M13,Regulation,Overnight_RP_Cash_Buffer_Reg,20.0,Percent,FSC Overnight RP Liquidity Rule
+M14,Signal,RP_Base_Spread_Warning,15.0,bp,Persistent Short-Term Funding Stress
