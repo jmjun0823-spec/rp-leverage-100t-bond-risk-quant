@@ -158,7 +158,7 @@ def generate_all_charts(
     ax.set_yticklabels(bt_table["strategy"].values, fontweight="bold")
     ax.invert_yaxis()
 
-    x_max = max(0.8, sharpes.max() + 0.95)
+    x_max = max(1.0, sharpes.max() + 1.15)
     x_min = min(-0.6, sharpes.min() - 0.25)
     ax.set_xlim(x_min, x_max)
 
