@@ -58,7 +58,7 @@ def evaluate_repo_stress_model(cfg: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def compute_portfolio_metrics(returns_pct: pd.Series, rf_annual_pct: float = 2.5) -> Dict[str, float]:
+def compute_portfolio_metrics(returns_pct: pd.Series, rf_annual_pct: float = 2.225) -> Dict[str, float]:
     r = returns_pct / 100.0
     n_days = len(r)
     cum = (1.0 + r).cumprod()
@@ -107,10 +107,13 @@ def run_backtest_strategies(df: pd.DataFrame, cfg: Dict[str, Any]) -> Tuple[pd.D
         "6. Hyean RP-Hedge Quant (Dynamic FTQ + KOFR)": pd.Series(ret_hyean, index=df.index),
     }
 
+    # 21년 실제 KOFR 연환산 수익률을 무위험이자율로 적용
+    rf_kofr_annual = float(df["ret_kofr_pct"].mean() * 252.0)
+
     rows = []
     ret_df = pd.DataFrame({"date": df["date"]})
     for name, s in strategies.items():
-        m = compute_portfolio_metrics(s)
+        m = compute_portfolio_metrics(s, rf_annual_pct=rf_kofr_annual)
         rows.append({"strategy": name, **m})
         ret_df[name] = s.values
 
