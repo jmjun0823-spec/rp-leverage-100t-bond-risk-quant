@@ -1,0 +1,26 @@
+project:
+  name: "rp-leverage-100t-bond-risk-quant"
+  start_date: "2006-01-02"
+  end_date: "2026-12-21"
+  seed: 42
+  mc_paths: 2000
+
+repo_fund_model:
+  market_size_krw_trillion: 105.0
+  equity_krw_100m: 100.0          # 자기자본 100억 원
+  rp_borrowing_krw_100m: 300.0    # RP 매도 차입 300억 원
+  total_aum_krw_100m: 400.0       # 총 운용자산 400억 원
+  leverage_L: 3.0                 # 자기자본 대비 RP 차입 배수 L=3 (총 레버리지 1+L=4배)
+  modified_duration: 2.5          # 편입 여전채·회사채 수정듀레이션 2.5년
+  collateral_ratio_req: 1.05      # RP 담보유지비율 105% (헤어컷 포함)
+  cash_buffer_reg_ratio: 0.20     # 금융당국 익일물 기준 현금성 자산 보유 규제 20%
+  base_bond_yield_pct: 4.10       # 편입 여전채(AA-~A+, 1~3년) 만기수익률 (%)
+  base_rp_rate_pct: 3.05          # 평시 초단기(1일물·익일물) RP 조달금리 (%)
+
+stress_scenarios:
+  mild_shock_bp: 50               # +50bp 금리 상승 (-1.25%, 5억 손실, NAV -5.0%)
+  severe_shock_bp: 100            # +100bp 크레딧 경색 동반 급등 (-2.50%, 10억 손실, NAV -10.0%)
+
+monitoring_thresholds:
+  rp_base_spread_alert_bp: 15.0   # 익일물 RP 금리 - 기준금리 +15bp 이상 경색 시그널
+  credit_spread_surge_z: 1.5      # 국고채 3년 대비 여전채(AA-) 3년 스프레드 급등 Z-score
