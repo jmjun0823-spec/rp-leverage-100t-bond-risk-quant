@@ -41,6 +41,9 @@ jobs:
       - name: Run pytest suite
         run: pytest -v
 
+      - name: Publish verification summary to GitHub Step Summary
+        run: cat outputs/rp_verification_summary.md >> $GITHUB_STEP_SUMMARY
+
       - name: Upload verification artifacts
         uses: actions/upload-artifact@v6
         with:
